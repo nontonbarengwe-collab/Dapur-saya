@@ -49,3 +49,46 @@ setInterval(() => {
   geser.scrollTo({left: i * lebar, behavior: 'smooth'});
 }, 3000);
 </script>
+
+<script>
+(() => {
+const rp = n => 'Rp' + n.toLocaleString('id-ID');
+const pesanan = [];
+const kirim = document.createElement('a');
+kirim.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto';
+document.body.style.paddingBottom = '90px';
+
+function hitung() {
+  const isi = pesanan.filter(p => p.jumlah > 0);
+  const total = isi.reduce((t, p) => t + p.harga * p.jumlah, 0);
+  const teks = 'Halo, saya pesan:\n' + isi.map(p => p.jumlah + 'x ' + p.nama).join('\n') + '\nTotal: ' + rp(total);
+  kirim.textContent = 'Pesan via WA - ' + rp(total);
+  kirim.href = 'https://wa.me/6282156737649?text=' + encodeURIComponent(teks);
+  kirim.style.display = total ? 'block' : 'none';
+}
+
+document.querySelectorAll('.k').forEach(k => {
+  const p = {nama: k.querySelector('h2').textContent.trim(),
+             harga: Number(k.querySelector('p').textContent.replace(/\D/g, '')),
+             jumlah: 0};
+  pesanan.push(p);
+  k.querySelector('a').remove();
+  const baris = document.createElement('div');
+  baris.style.cssText = 'display:flex;gap:20px;align-items:center;justify-content:center';
+  const angka = document.createElement('b');
+  angka.textContent = 0;
+  const tombol = (tanda, ubah) => {
+    const t = document.createElement('button');
+    t.textContent = tanda;
+    t.style.cssText = 'font-size:22px;width:44px;height:44px';
+    t.onclick = () => { p.jumlah = Math.max(0, p.jumlah + ubah); angka.textContent = p.jumlah; hitung(); };
+    return t;
+  };
+  baris.append(tombol('−', -1), angka, tombol('+', 1));
+  k.append(baris);
+});
+
+document.body.append(kirim);
+hitung();
+})();
+</script>
