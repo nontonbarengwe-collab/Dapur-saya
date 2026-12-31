@@ -26,3 +26,21 @@ h5{color:#fff7ed}
 <div class="k"><img src="Esteh.PNG" alt="Es Teh Manis">
 <h2>🧋 Es Teh Manis</h2><p>Rp5.000</p>
 <a href="https://wa.me/6282156737649?text=Pesan%20Es%20Teh%20Manis">Pesan via WA</a></div>
+
+<style>
+.geser{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;max-width:456px;margin:0 auto}
+.geser .k{flex:0 0 100%;max-width:none;box-sizing:border-box;scroll-snap-align:start;margin:0}
+</style>
+<script>
+const kartu = document.querySelectorAll('.k');
+const geser = document.createElement('div');
+geser.className = 'geser';
+kartu[0].before(geser);
+kartu.forEach(k => geser.append(k));
+
+setInterval(() => {
+  const lebar = geser.clientWidth + 12;
+  const i = (Math.round(geser.scrollLeft / lebar) + 1) % kartu.length;
+  geser.scrollTo({left: i * lebar, behavior: 'smooth'});
+}, 3000);
+</script>
