@@ -67,7 +67,7 @@ document.body.style.paddingBottom = '90px';
 function hitung() {
   const isi = pesanan.filter(p => p.jumlah > 0);
   const total = isi.reduce((t, p) => t + p.harga * p.jumlah, 0);
-  const teks = 'Halo, saya pesan:\n' + isi.map(p => p.jumlah + 'x ' + p.nama).join('\n') + '\nTotal: ' + rp(total);
+  const teks = 'Halo, saya pesan:\n' + isi.map(p => p.jumlah + 'x ' + p.nama).join('\n') + '\nTotal: ' + rp(total) + '\n\nNama: \nAlamat: \n(Pesanan diproses setelah pembayaran masuk)';
   kirim.textContent = 'Pesan via WA - ' + rp(total);
   kirim.href = 'https://wa.me/6282156737649?text=' + encodeURIComponent(teks);
   kirim.style.display = total ? 'block' : 'none';
