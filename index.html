@@ -131,9 +131,9 @@ const tombol = ['Beranda', 'Menu'].map(nama => {
 function buka(halaman) {
   beranda.style.display = halaman === 'Beranda' ? '' : 'none';
   menu.forEach(m => m.style.display = halaman === 'Menu' ? '' : 'none');
-  tombol.forEach(t => t.style.cssText =
-    'flex:1;padding:12px;border:0;border-radius:30px;font-size:16px;color:white;background:' +
-    (t.textContent === halaman ? '#15803d' : '#4b5563'));
+   tombol.forEach(t => t.style.cssText =
+     'flex:1;padding:12px;border:2px solid #EBDCC7;border-radius:30px;font-size:16px;font-weight:bold;' +
+     (t.textContent === halaman ? 'background:#EBDCC7;color:#AD0A0A' : 'background:#AD0A0A;color:#EBDCC7'));
 }
 
 document.querySelector('header').after(nav, beranda);
